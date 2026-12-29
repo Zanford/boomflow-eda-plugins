@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "serial": 1,
+  "issuedAtMs": 1798541516120,
+  "expiresAtMs": 1830077516120,
+  "revocations": [],
+  "plugins": [
+    {
+      "id": "zanford.capture-quick-drc",
+      "publisher": "zanford",
+      "publisherId": "github:45144851",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "原理图快捷 DRC 体检",
+        "en": "Schematic Quick DRC"
+      },
+      "description": {
+        "zh": "基于 QuickJS-ng 受控沙箱的纯只读 OrCAD Capture 原理图快捷规则体检：一键核查位号重号、未编号位号 (?)、非法字符、缺失 PCB 封装及 NC/DNP 空贴清单，支持高亮定位与 Design QA 钩子联动。",
+        "en": "Managed QuickJS-ng read-only OrCAD Capture schematic rule checker detecting duplicate refdes, unannotated parts (?), illegal characters, missing PCB footprints, and NC/DNP audit lists with highlight navigation."
+      },
+      "category": "managed",
+      "slot": null,
+      "hosts": [
+        "capture"
+      ],
+      "runtimes": [
+        "quickjs"
+      ],
+      "trustTier": "community",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/Zanford/boomflow-eda-plugins",
+      "engines": {
+        "boomflow": ">=0.4.0",
+        "pluginApi": 1,
+        "capture": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "sandbox.quickjs.v1",
+        "ir.schematic.v1",
+        "hooks.v1"
+      ],
+      "permissions": [
+        "capture.read"
+      ],
+      "downloadUrl": "https://github.com/Zanford/boomflow-eda-plugins/releases/download/v1.0.0/zanford.capture-quick-drc-1.0.0.bfpkg",
+      "fallbackUrls": [
+        "packages/zanford.capture-quick-drc/1.0.0/zanford.capture-quick-drc-1.0.0.bfpkg"
+      ],
+      "downloadSha256": "360d5d9e15b7a27bbe11e31827094cc68136beea6b5f830ba2e739d10644a82e",
+      "sizeBytes": 7096,
+      "qualityScore": 0,
+      "tags": [
+        "capture",
+        "check",
+        "dnp",
+        "drc",
+        "duplicate",
+        "footprint",
+        "managed",
+        "nc",
+        "quick",
+        "quickjs",
+        "refdes",
+        "schematic",
+        "原理图",
+        "封装",
+        "检查",
+        "空贴",
+        "重号"
+      ]
+    },
+    {
+      "id": "zanford.layout-assist",
+      "publisher": "zanford",
+      "publisherId": "github:45144851",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "布局效率工具箱",
+        "en": "PCB Layout Efficiency Toolbox"
+      },
+      "description": {
+        "zh": "Allegro 原生 SKILL 器件布局批处理工具：支持 6 向精准对齐（左/右/顶/底/水平居中/垂直居中）、X/Y 等距分布（首尾均匀/固定中心距/固定边缘间隙）、器件网格聚拢及器件组整体镜像。",
+        "en": "Native Allegro SKILL component layout toolbox offering 6-way alignment, X/Y even/pitch/gap distribution, compact grid gathering by selection/prefix/net, and centroid group mirroring."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "community",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/Zanford/boomflow-eda-plugins",
+      "engines": {
+        "boomflow": ">=0.4.0",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "https://github.com/Zanford/boomflow-eda-plugins/releases/download/v1.0.0/zanford.layout-assist-1.0.0.bfpkg",
+      "fallbackUrls": [
+        "packages/zanford.layout-assist/1.0.0/zanford.layout-assist-1.0.0.bfpkg"
+      ],
+      "downloadSha256": "bb037e0ef7c039543023b396de53e5d8652a9f7d2a430f86226edc4ddd0386ec",
+      "sizeBytes": 8655,
+      "qualityScore": 0,
+      "tags": [
+        "align",
+        "allegro",
+        "assist",
+        "component",
+        "distribute",
+        "gather",
+        "layout",
+        "mirror",
+        "script",
+        "skill",
+        "器件",
+        "对齐",
+        "布局",
+        "等距",
+        "聚拢",
+        "镜像"
+      ]
+    },
+    {
+      "id": "zanford.route-assist",
+      "publisher": "zanford",
+      "publisherId": "github:45144851",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "布线批处理与等长组工具箱",
+        "en": "Batch Routing & Match Group Toolbox"
+      },
+      "description": {
+        "zh": "Allegro 原生 SKILL 布线批处理引擎：支持批量创建相对传播延迟等长组（Match Group）、批量替换过孔焊盘、批量修改走线线宽、选中走线转铜皮（C2S）与选中内容批量换层。",
+        "en": "Native Allegro SKILL batch routing toolbox supporting Match Group creation, via padstack replacement, cline width update, line-to-shape (C2S) conversion, and batch layer swap."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "community",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/Zanford/boomflow-eda-plugins",
+      "engines": {
+        "boomflow": ">=0.4.0",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "https://github.com/Zanford/boomflow-eda-plugins/releases/download/v1.0.0/zanford.route-assist-1.0.0.bfpkg",
+      "fallbackUrls": [
+        "packages/zanford.route-assist/1.0.0/zanford.route-assist-1.0.0.bfpkg"
+      ],
+      "downloadSha256": "285921d7133eb42502033eb9505debdcfad1f6b7ce67a62c69e9dff1e7c8090a",
+      "sizeBytes": 8035,
+      "qualityScore": 0,
+      "tags": [
+        "allegro",
+        "assist",
+        "c2s",
+        "group",
+        "layer",
+        "match",
+        "replace",
+        "route",
+        "script",
+        "skill",
+        "swap",
+        "via",
+        "width",
+        "布线",
+        "换孔",
+        "换层",
+        "改宽",
+        "等长",
+        "转铜皮"
+      ]
+    },
+    {
+      "id": "zanford.pkg-quick-edit",
+      "publisher": "zanford",
+      "publisherId": "github:45144851",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "封装快速修改助手",
+        "en": "Package Quick Edit Assistant"
+      },
+      "description": {
+        "zh": "Allegro 原生 SKILL 封装(.dra)与器件快捷编辑工具：一键切换原点（中心/1脚/自定义坐标）、按 4 种空间方向批量重命名引脚编号、快速外扩生成 Route/Via/Package Keepout 及椭圆热焊盘花瓣。",
+        "en": "Native Allegro SKILL package (.dra) quick editor supporting origin shifting (center / Pin 1 / custom XY), 4-direction batch pin renaming, keepout boundary expansion, and oblong thermal relief generation."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "community",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/Zanford/boomflow-eda-plugins",
+      "engines": {
+        "boomflow": ">=0.4.0",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "https://github.com/Zanford/boomflow-eda-plugins/releases/download/v1.0.0/zanford.pkg-quick-edit-1.0.0.bfpkg",
+      "fallbackUrls": [
+        "packages/zanford.pkg-quick-edit/1.0.0/zanford.pkg-quick-edit-1.0.0.bfpkg"
+      ],
+      "downloadSha256": "0eae96e7864d16bc34c378822177de15ce8134f88b2cc8437f385cdd19285cee",
+      "sizeBytes": 8373,
+      "qualityScore": 0,
+      "tags": [
+        "allegro",
+        "dra",
+        "edit",
+        "keepout",
+        "origin",
+        "package",
+        "pin",
+        "pkg",
+        "quick",
+        "rename",
+        "script",
+        "skill",
+        "symbol",
+        "thermal",
+        "原点",
+        "封装",
+        "引脚",
+        "热焊盘",
+        "禁布"
+      ]
+    },
+    {
+      "id": "zanford.panelize-wizard",
+      "publisher": "zanford",
+      "publisherId": "github:45144851",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "简易拼板向导",
+        "en": "PCB Panelization Guide Wizard"
+      },
+      "description": {
+        "zh": "Allegro 原生 SKILL 拼板辅助框生成器：自动读取当前板框尺寸，一键生成 N×M 拼板阵列、上下左右工艺边、3 点防呆光学 Mark 点、4 角工艺定位孔与 V-Cut 分板参考线。",
+        "en": "Native Allegro SKILL panelization reference wizard generating NxM array frames, top/bottom/left/right process rails, 3-point asymmetric optical fiducials, 4-corner tooling holes, and V-Cut score guides."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "community",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/Zanford/boomflow-eda-plugins",
+      "engines": {
+        "boomflow": ">=0.4.0",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "https://github.com/Zanford/boomflow-eda-plugins/releases/download/v1.0.0/zanford.panelize-wizard-1.0.0.bfpkg",
+      "fallbackUrls": [
+        "packages/zanford.panelize-wizard/1.0.0/zanford.panelize-wizard-1.0.0.bfpkg"
+      ],
+      "downloadSha256": "417d1047e007e21bd6b1c2ae06af6044fb5e026434c6591cad1489d411172cca",
+      "sizeBytes": 7513,
+      "qualityScore": 0,
+      "tags": [
+        "allegro",
+        "array",
+        "fiducial",
+        "panel",
+        "panelize",
+        "rail",
+        "script",
+        "skill",
+        "tooling",
+        "vcut",
+        "wizard",
+        "分板",
+        "定位孔",
+        "工艺边",
+        "拼板"
+      ]
+    },
+    {
+      "id": "zanford.power-net-color",
+      "publisher": "zanford",
+      "publisherId": "github:45144851",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "电源网络一键刷色",
+        "en": "Power Net Auto-Color"
+      },
+      "description": {
+        "zh": "Allegro 原生 SKILL 电源/地网络智能分类与批量刷色工具：支持只读扫描疑似电源/地网络、按电压域自动配高对比度色板、自定义关键词=色号规则及一键清除网络自定义配色。",
+        "en": "Native Allegro SKILL tool for classifying and batch-coloring power and ground nets using curated high-contrast palettes, custom pattern=colorIndex rules, or one-click clear."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "community",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/Zanford/boomflow-eda-plugins",
+      "engines": {
+        "boomflow": ">=0.4.0",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "https://github.com/Zanford/boomflow-eda-plugins/releases/download/v1.0.0/zanford.power-net-color-1.0.0.bfpkg",
+      "fallbackUrls": [
+        "packages/zanford.power-net-color/1.0.0/zanford.power-net-color-1.0.0.bfpkg"
+      ],
+      "downloadSha256": "3f5d0c34f2faed8af73ee2f42db573a5204d9bb6bf8150a0e00bc0debce01899",
+      "sizeBytes": 6691,
+      "qualityScore": 0,
+      "tags": [
+        "allegro",
+        "color",
+        "gnd",
+        "highlight",
+        "net",
+        "palette",
+        "power",
+        "script",
+        "skill",
+        "刷色",
+        "电源",
+        "网络",
+        "配色",
+        "高亮"
+      ]
+    }
+  ]
+}
