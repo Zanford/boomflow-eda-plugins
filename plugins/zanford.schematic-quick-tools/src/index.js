@@ -1,4 +1,4 @@
-// Managed QuickJS-ng plugin: zanford.capture-quick-drc
+// Managed QuickJS-ng plugin: zanford.schematic-quick-tools
 // Read-only attribute checks for the workbench and design QA.
 // Zero external network/filesystem access.
 

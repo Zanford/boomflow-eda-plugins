@@ -1,9 +1,9 @@
-procedure( zanford_capture_quick_drc_string(s)
+procedure( zanford_schematic_quick_tools_string(s)
   bf_json_encode_string(if(stringp(s) then s else ""))
 )
 
-procedure( zanford_capture_quick_drc_board(args)
-let((db rows pins pkg uid val partName fields pads xy bb sym place)
+procedure( zanford_schematic_quick_tools_board(args)
+prog((db rows pins pkg uid val partName fields pads xy bb sym place)
   db = axlDBGetDesign()
   unless(db return(bf_err("NO_BOARD" "Open an Allegro design")))
   foreach(comp db->components
@@ -22,11 +22,11 @@ let((db rows pins pkg uid val partName fields pads xy bb sym place)
       when(sym && pin->xy && pin->bBox
         bb = pin->bBox
         pads = cons(sprintf(nil "[%s,%.6f,%.6f,%.6f,%.6f]"
-          zanford_capture_quick_drc_string(pin->number) float(car(pin->xy)) float(cadr(pin->xy))
+          zanford_schematic_quick_tools_string(pin->number) float(car(pin->xy)) float(cadr(pin->xy))
           float(caadr(bb)-caar(bb)) float(cadadr(bb)-cadar(bb))) pads)
       )
-      pins = cons(sprintf(nil "[%s,%s]" zanford_capture_quick_drc_string(pin->number)
-        zanford_capture_quick_drc_string(when(pin->net pin->net->name))) pins)
+      pins = cons(sprintf(nil "[%s,%s]" zanford_schematic_quick_tools_string(pin->number)
+        zanford_schematic_quick_tools_string(when(pin->net pin->net->name))) pins)
     )
     uid = when(comp->prop comp->prop->REUSE_ID)
     pkg = when(comp->symbol comp->symbol->name)
@@ -35,10 +35,10 @@ let((db rows pins pkg uid val partName fields pads xy bb sym place)
     unless(stringp(val) && val != "" val = when(fields fields->VALUE))
     partName = when(fields fields->PART_NAME)
     rows = cons(sprintf(nil "{\"ref\":%s,\"uid\":%s,\"footprint\":%s,\"value\":%s,\"partName\":%s,\"device\":%s,\"pins\":[%s],\"place\":%s,\"pads\":[%s]}"
-      zanford_capture_quick_drc_string(comp->name) zanford_capture_quick_drc_string(uid) zanford_capture_quick_drc_string(pkg)
-      zanford_capture_quick_drc_string(val) zanford_capture_quick_drc_string(partName) zanford_capture_quick_drc_string(comp->deviceType)
+      zanford_schematic_quick_tools_string(comp->name) zanford_schematic_quick_tools_string(uid) zanford_schematic_quick_tools_string(pkg)
+      zanford_schematic_quick_tools_string(val) zanford_schematic_quick_tools_string(partName) zanford_schematic_quick_tools_string(comp->deviceType)
       buildString(pins ",") place buildString(pads ",")) rows)
   )
-  bf_ok(sprintf(nil "{\"board\":%s,\"units\":%s,\"parts\":[%s]}"
-    zanford_capture_quick_drc_string(axlCurrentDesign()) zanford_capture_quick_drc_string(car(axlDBGetDesignUnits())) buildString(rows ",")))
+  return(bf_ok(sprintf(nil "{\"board\":%s,\"units\":%s,\"parts\":[%s]}"
+    zanford_schematic_quick_tools_string(axlCurrentDesign()) zanford_schematic_quick_tools_string(car(axlDBGetDesignUnits())) buildString(rows ","))))
 ))

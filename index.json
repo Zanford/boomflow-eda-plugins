@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "serial": 2,
-  "issuedAtMs": 1798638441623,
-  "expiresAtMs": 1830174441623,
+  "serial": 3,
+  "issuedAtMs": 1798652696000,
+  "expiresAtMs": 1830188696000,
   "revocations": [],
   "plugins": [
     {
       "category": "webui",
       "description": {
-        "en": "Check Capture schematics, locate open pins, preview reference and page numbering, and back-annotate Allegro references with cross-probing, snapshot and per-pin comparison.",
-        "zh": "在一个工作台中检查原理图、定位悬空引脚、预览位号与页面重标，并从 Allegro 反标位号。按前缀、逐脚网络、封装和 Value 核对，支持双端定位、快照和逐项确认。"
+        "en": "Schematic checks, rule editing, report navigation, themed vector maps and linked PDFs. Review reference and sheet renumbering or compare Allegro references with automatic bottom-side mirroring.",
+        "zh": "原理图 DRC 规则与报告定位、分层矢量映射、配色及智能 PDF。预览位号和页面重标，逐项核对 Allegro 反标，底面自动镜像。"
       },
       "displayName": {
         "en": "Schematic Quick Tools",
         "zh": "原理图快捷工具"
       },
-      "downloadSha256": "91725961ef22f3b7d29278a8d336d7c748eaf37082489ea200186c7e3c426976",
-      "downloadUrl": "packages/zanford.capture-quick-drc/2.0.0/zanford.capture-quick-drc-2.0.0.bfpkg",
+      "downloadSha256": "89690256b57c2332952a67d431918406fa23b4172891532f6e2c203ac9458c8c",
+      "downloadUrl": "packages/zanford.schematic-quick-tools/3.0.0/zanford.schematic-quick-tools-3.0.0.bfpkg",
       "engines": {
         "allegro": ">=17.4 <=25.1",
         "boomflow": ">=0.4.6",
@@ -28,7 +28,7 @@
         "allegro",
         "capture"
       ],
-      "id": "zanford.capture-quick-drc",
+      "id": "zanford.schematic-quick-tools",
       "isOpaque": false,
       "license": "MIT",
       "permissions": [
@@ -38,7 +38,7 @@
       ],
       "publisher": "zanford",
       "publisherId": "github:45144851",
-      "qualityScore": 0.0,
+      "qualityScore": 0,
       "repository": "https://github.com/Zanford/boomflow-eda-plugins",
       "requiresCapabilities": [
         "sandbox.quickjs.v1",
@@ -61,7 +61,7 @@
         "skill",
         "tcl"
       ],
-      "sizeBytes": 38953,
+      "sizeBytes": 73713,
       "slot": null,
       "tags": [
         "allegro",
@@ -69,6 +69,7 @@
         "back",
         "capture",
         "drc",
+        "erc",
         "quick",
         "quickjs",
         "refdes",
@@ -76,16 +77,19 @@
         "schematic",
         "skill",
         "tcl",
+        "tools",
         "webui",
         "位号重标",
         "原理图快捷工具",
         "反标",
+        "反标镜像",
         "封装检查",
+        "智能pdf",
         "未连接引脚",
         "页面编号"
       ],
       "trustTier": "community",
-      "version": "2.0.0"
+      "version": "3.0.0"
     },
     {
       "id": "zanford.layout-assist",

@@ -1,6 +1,6 @@
 {
   "name": "flat_reference",
-  "commandId": "zanford_capture_quick_drc_refs",
+  "commandId": "zanford_schematic_quick_tools_refs",
   "args": {
     "design": "fixture",
     "changes": [

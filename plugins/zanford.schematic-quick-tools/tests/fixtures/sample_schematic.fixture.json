@@ -1,6 +1,6 @@
 {
   "name": "sample_schematic_drc",
-  "commandId": "zanford_capture_quick_drc_run",
+  "commandId": "zanford_schematic_quick_tools_run",
   "description": "Offline Schematic IR v1 fixture validating duplicate refdes, unannotated refdes, missing footprint, and DNP audit.",
   "args": {
     "checkDupRef": true,

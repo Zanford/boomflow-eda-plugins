@@ -1,3 +1,3 @@
-/plugins/zanford.capture-quick-drc/** text eol=lf
-/packages/zanford.capture-quick-drc/** -text
-/tests/quick-tools.test.mjs text eol=lf
+/plugins/zanford.schematic-quick-tools/** text eol=lf
+/packages/zanford.schematic-quick-tools/** -text
+/tests/quick-tools* text eol=lf
